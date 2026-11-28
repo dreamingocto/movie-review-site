@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나는 문어 — 영화 에세이 아카이브</title>
+  <meta name="description" content="영화가 내 삶에 남긴 이야기를 색과 함께 적어 두는 에세이 아카이브">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('theme-init');</script>
+</head>
+<body>
+  <!-- 배경: 각진 금속 판. 바탕은 영화 색이 아주 살짝 밴 짙은 회색, 판 사이 이음선으로 영화의 색이 빛처럼 새어 나옴 -->
+  <!-- 판 전체(바탕·판·이음선 빛)가 한 덩어리로 아주 천천히 흔들리며 움직임 -->
+  <div class="bgstage" aria-hidden="true">
+    <div class="bgfill"></div>
+    <div class="facets"></div>
+    <!-- 이음선 빛: 두 장을 번갈아 써서 영화가 바뀌면 천천히 겹쳐 바뀜 (app.js 의 setSeams)
+         + 색을 고르면 이음선 전체가 그 색으로 빛남 (app.js 의 applyPick)
+         첫 장은 처음부터 켜 둠 → 코드가 돌기 전 첫 화면에도 빛이 비어 보이지 않게 -->
+    <div class="seams">
+      <div class="seam is-on"></div>
+      <div class="seam"></div>
+    </div>
+  </div>
+  <!-- 가장자리는 아주 살짝 어둡게 -->
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <a class="logo__ko" href="#top">나는 문어</a>
+      <a class="logo__en" href="https://www.instagram.com/dreaming_octo/" target="_blank" rel="noopener" aria-label="인스타그램 @dreaming_octo (새 창)">@dreaming_octo</a>
+    </div>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__all" href="#all"><span id="headerCount"></span>편 전부 보기</a>
+    </nav>
+  </header>
+
+  <!-- 모든 영화: 8편을 한곳에 모아 둔 화면 -->
+  <div class="allview" id="allView" role="dialog" aria-modal="true" aria-labelledby="allTitle" hidden>
+    <div class="allview__bar">
+      <button class="allview__close" type="button" data-all-close><span aria-hidden="true">←</span> 돌아가기</button>
+    </div>
+    <div class="allview__inner">
+      <div class="section-head">
+        <div>
+          <h2 id="allTitle">모든 영화</h2>
+        </div>
+        <p class="section-head__note" id="allNote"></p>
+      </div>
+      <div class="allsort" id="allSort" role="group" aria-label="정렬">
+        <button type="button" data-sort="rating" aria-pressed="true">별점 높은 순</button>
+        <button type="button" data-sort="newest" aria-pressed="false">최신 개봉 순</button>
+        <button type="button" data-sort="oldest" aria-pressed="false">오래된 개봉 순</button>
+        <button type="button" data-sort="color" aria-pressed="false">색으로 묶어 보기</button>
+      </div>
+      <p class="ratingnote"><b>★ 별점 기준</b> 별점은 작품의 완성도가 아닌, 그 작품이 내 생각과 시야를 얼마나 바꿔놓았는지를 기준으로 매긴다.</p>
+      <div class="allgrid" id="allGrid"></div>
+    </div>
+  </div>
+
+  <main id="top">
+    <h1 class="sr-only">나는 문어 — 영화 에세이 아카이브</h1>
+
+    <section class="hero" id="hero" aria-label="추천 글">
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="글 넘기기"></div>    </section>
+
+    <section class="strip-section" id="palette" aria-label="색으로 찾기">
+      <div class="strip"><div class="strip__track" id="stripTrack"></div></div>
+      <p class="strip-hint">색을 누르면 그 색이 담긴 영화가 펼쳐집니다</p>
+      <div class="cpanel" id="cpanel" aria-hidden="true" aria-live="polite">
+        <div class="cpanel__inner"><div class="cpanel__body" id="cpanelBody"></div></div>
+      </div>
+    </section>
+
+    <!-- 질문이 스며드는 자리 (movies.js 의 window.QUESTIONS): 구간 사이에 한 문장씩 떠올랐다 바뀜 -->
+    <section class="qw" data-q="half" hidden></section>
+
+    <section class="moments" id="moments" aria-labelledby="momentsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="momentsTitle">이럴 때, 이 영화</h2>
+        </div>
+        <p class="section-head__note">마음이 이럴 때 나는 이 영화를 꺼낸다</p>
+      </div>
+      <div class="moments__wrap">
+        <div class="moments__list" id="momentList" role="tablist" aria-label="상황"></div>
+        <div class="moments__films" id="momentFilms" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="qw" data-q="open" data-part="1" hidden></section>
+
+    <!-- 잊히지 않는 장면: 두 줄이 살짝 어긋난 채 서로 반대로 흐르고, 누르면 반투명해지며 어떤 장면인지 드러남 (movies.js 의 window.SCENES) -->
+    <section class="scenes" id="scenes" aria-labelledby="scenesTitle" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="scenesTitle">잊히지 않는 장면</h2>
+        </div>
+        <p class="section-head__note">줄거리는 잊어도 이 장면들은 못 잊는다</p>
+      </div>
+      <div class="scn" id="sceneRow"></div>
+      <div class="pan-ctrl scn-ctrl" id="sceneCtrl">
+        <button type="button" data-pan="prev" aria-label="뒤로">←</button>
+        <button type="button" data-pan="toggle" aria-label="정지"><span class="pan-ico"></span></button>
+        <button type="button" data-pan="next" aria-label="앞으로">→</button>
+      </div>
+    </section>
+
+    <section class="qw" data-q="open" data-part="2" hidden></section>
+
+    <!-- 마음에 남은 감독과 배우: 큰 한 사람 + 작은 사진들, 누르면 왜 남았는지 (movies.js 의 window.PEOPLE) -->
+    <section class="people" id="people" aria-labelledby="peopleTitle" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="peopleTitle">마음에 남은 감독과 배우</h2>
+        </div>
+        <p class="section-head__note">책상 위에 올라서서 "오 캡틴, 마이 캡틴"을 외치고 싶은 사람들</p>
+      </div>
+      <div class="ppl">
+        <div class="ppl__tabs" id="peopleTabs" role="group" aria-label="감독·배우" hidden></div>
+        <div class="ppl__grid" id="peopleGrid"></div>
+      </div>
+    </section>
+
+    <section class="qw" data-q="craft" hidden></section>
+
+    <!-- 영화로 자라 온 시간: 본문 속 기억을 따라 놓은 성장 타임라인 (길면 천천히 옆으로 흐름) -->
+    <section class="growth" id="growth" aria-labelledby="growthTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="growthTitle">영화로 자라 온 시간</h2>
+        </div>
+        <p class="section-head__note">아빠 손 잡고 처음 극장에 간 날부터 지금까지</p>
+      </div>
+      <div class="gtl" id="growthRow"><div class="gtl__track" id="growthTrack"></div></div>
+    </section>
+
+    <section class="qw qw--core" data-q="core" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 나는 문어 · <a class="footer__link" href="https://www.instagram.com/dreaming_octo/" target="_blank" rel="noopener">Instagram @DREAMING_OCTO</a></span>
+    <span>* 영화 리뷰보다는 자기 성찰용 에세이입니다.</span>
+    <span>포스터와 장면 이미지의 저작권은 각 권리자에게 있습니다.</span>
+  </footer>
+
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/movies.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

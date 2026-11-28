@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- 각진 금속 판: 면마다 빛을 받는 각도가 달라 밝기가 다름 (반투명이라 아래 바탕색이 비침) -->
+  <defs>
+    <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="l2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="m2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="d2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  </defs>
+  <g stroke="#000" stroke-opacity=".6" stroke-width="3" stroke-linejoin="round">
+    <polygon fill="url(#m1)" points="0,0 520,0 380,330 0,260"/>
+    <polygon fill="url(#l1)" points="520,0 760,180 380,330"/>
+    <polygon fill="url(#d1)" points="520,0 1100,0 760,180"/>
+    <polygon fill="url(#m2)" points="1100,0 1180,300 760,180"/>
+    <polygon fill="url(#l2)" points="1100,0 1600,0 1600,220 1180,300"/>
+    <polygon fill="url(#d2)" points="0,260 380,330 300,700 0,620"/>
+    <polygon fill="url(#l1)" points="380,330 760,180 640,560"/>
+    <polygon fill="url(#m1)" points="380,330 640,560 300,700"/>
+    <polygon fill="url(#d1)" points="760,180 1180,300 980,640 640,560"/>
+    <polygon fill="url(#m2)" points="1180,300 1600,220 1320,520"/>
+    <polygon fill="url(#l2)" points="1180,300 1320,520 980,640"/>
+    <polygon fill="url(#d2)" points="1600,220 1600,640 1320,520"/>
+    <polygon fill="url(#m1)" points="0,620 300,700 420,1000 0,1000"/>
+    <polygon fill="url(#l1)" points="300,700 640,560 860,1000 420,1000"/>
+    <polygon fill="url(#d1)" points="640,560 980,640 860,1000"/>
+    <polygon fill="url(#m2)" points="980,640 1240,1000 860,1000"/>
+    <polygon fill="url(#l2)" points="980,640 1320,520 1240,1000"/>
+    <polygon fill="url(#d2)" points="1320,520 1600,640 1600,1000 1240,1000"/>
+  </g>
+</svg>
